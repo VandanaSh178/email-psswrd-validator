@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Email & Password Validator</title>
+  <style>
+    /* ---- Basic reset ---- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#f4f7fb; color:#0f1724; }
+
+    /* ---- Layout ---- */
+    .wrap {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card {
+      width:100%;
+      max-width:480px;
+      background: #fff;
+      border-radius:12px;
+      box-shadow: 0 8px 30px rgba(16,24,40,0.08);
+      padding:28px;
+    }
+
+    h1 { font-size:20px; margin-bottom:6px; }
+    p.lead { color:#475569; font-size:14px; margin-bottom:20px; }
+
+    form { display:flex; flex-direction:column; gap:14px; }
+
+    label { font-size:13px; font-weight:600; color:#0f1724; display:block; margin-bottom:6px; }
+    .field {
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background:#fbfdff;
+      border:1px solid #e6eef9;
+      padding:10px 12px;
+      border-radius:8px;
+    }
+    .field input {
+      border:0;
+      outline:0;
+      font-size:15px;
+      flex:1;
+      background:transparent;
+    }
+
+    .hint {
+      font-size:12px;
+      color:#64748b;
+      margin-top:6px;
+    }
+    .error {
+      color:#dc2626;
+      font-size:13px;
+      margin-top:6px;
+    }
+    .success {
+      color:#16a34a;
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    .password-row {
+      position:relative;
+    }
+    .toggle-visibility {
+      background:transparent;
+      border:0;
+      font-size:13px;
+      color:#334155;
+      cursor:pointer;
+      padding:8px;
+      border-radius:6px;
+    }
+
+    /* Password strength bar */
+    .strength {
+      height:8px;
+      background:#e6eef9;
+      border-radius:8px;
+      overflow:hidden;
+      margin-top:8px;
+    }
+    .strength > i {
+      display:block;
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#f97316,#f43f5e);
+      transition: width 220ms ease;
+    }
+    .strength-text {
+      font-size:12px;
+      margin-top:6px;
+      color:#475569;
+    }
+
+    .row-between { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    button.primary {
+      background:#0ea5a4;
+      color:white;
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      margin-top:8px;
+    }
+    button.primary:disabled { opacity:0.6; cursor:not-allowed; }
+
+    /* small screens tweak */
+    @media (max-width:420px){
+      .card{ padding:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Email and password validator form">
+      <h1>Email & Password Validator</h1>
+      <p class="lead">Enter your email and choose a strong password. Password rules and status will be shown below.</p>
+
+      <form id="authForm" novalidate>
+        <!-- Email -->
+        <div>
+          <label for="email">Email</label>
+          <div class="field">
+            <input id="email" name="email" type="email" placeholder="you@example.com" aria-describedby="emailHint" required>
+          </div>
+          <div id="emailHint" class="hint">We'll validate email format (e.g. user@domain.com).</div>
+          <div id="emailError" class="error" hidden></div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password">Password</label>
+          <div class="field password-row">
+            <input id="password" name="password" type="password" placeholder="Create a password" aria-describedby="passwordHint" required>
+            <button type="button" class="toggle-visibility" id="togglePwd" aria-label="Show password">Show</button>
+          </div>
+
+          <div id="passwordHint" class="hint">
+            Minimum 8 characters. Include uppercase, lowercase, digit and special character for strong password.
+          </div>
+
+          <!-- strength bar -->
+          <div class="strength" aria-hidden="true">
+            <i id="strengthBar"></i>
+          </div>
+          <div id="strengthText" class="strength-text">Strength: <span id="strengthLabel">—</span></div>
+
+          <!-- individual rule checklist -->
+          <div id="pwdRules" class="hint" style="margin-top:8px;">
+            <div id="ruleLength">• At least 8 characters</div>
+            <div id="ruleUpper">• Uppercase letter (A–Z)</div>
+            <div id="ruleLower">• Lowercase letter (a–z)</div>
+            <div id="ruleDigit">• Digit (0–9)</div>
+            <div id="ruleSpecial">• Special character (!@#$%^&*)</div>
+          </div>
+
+          <div id="passwordError" class="error" hidden></div>
+        </div>
+
+        <!-- submit -->
+        <div class="row-between">
+          <div style="font-size:13px;color:#64748b;">All fields are required</div>
+          <button id="submitBtn" class="primary" type="submit" disabled>Submit</button>
+        </div>
+
+        <div id="formMsg" class="success" hidden></div>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
